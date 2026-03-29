@@ -7,14 +7,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* ==================== EXPLORE PAGE ENHANCED ==================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   background: linear-gradient(135deg, #0b0b0b 0%, #1a1515 100%);
   color: #fff;
@@ -37,30 +29,10 @@ body::before {
   z-index: 1;
 }
 
-/* ==================== KEYFRAMES ==================== */
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(40px) scale(0.95); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-50px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(50px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -1000px 0; }
-  100% { background-position: 1000px 0; }
 }
 
 @keyframes cardGlow {
@@ -72,38 +44,9 @@ body::before {
   }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes imageZoom {
-  from { transform: scale(1); filter: brightness(0.8); }
-  to { transform: scale(1.15); filter: brightness(1.1); }
-}
-
 @keyframes filterButtonPulse {
   0%, 100% { box-shadow: 0 0 0 rgba(255, 111, 145, 0.4); }
   50% { box-shadow: 0 0 15px rgba(255, 111, 145, 0.8); }
-}
-
-@keyframes expandWidth {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-@keyframes rotateGlow {
-  0% { 
-    box-shadow: 0 0 10px rgba(255, 111, 145, 0.2);
-    transform: rotate(0deg);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(255, 111, 145, 0.5);
-  }
-  100% { 
-    box-shadow: 0 0 10px rgba(255, 111, 145, 0.2);
-    transform: rotate(0deg);
-  }
 }
 
 @keyframes priceFlash {
@@ -111,97 +54,6 @@ body::before {
   50% { color: #ff9aac; text-shadow: 0 0 15px rgba(255, 111, 145, 0.7); }
 }
 
-@keyframes badgeFlip {
-  from { transform: rotateY(90deg) scale(0.5); opacity: 0; }
-  to { transform: rotateY(0deg) scale(1); opacity: 1; }
-}
-
-@keyframes textReveal {
-  from { 
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes borderGlow {
-  0%, 100% { border-color: rgba(255, 111, 145, 0.3); }
-  50% { border-color: rgba(255, 111, 145, 0.8); }
-}
-
-/* ==================== NAVBAR ==================== */
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 60px;
-  background: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(10px);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  border-bottom: 1px solid rgba(255, 111, 145, 0.1);
-  animation: fadeInDown 0.8s ease;
-}
-
-.logo {
-  font-family: 'Playfair Display';
-  font-size: 26px;
-  background: linear-gradient(135deg, #ff6f91, #ff9aac);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: slideInLeft 0.6s ease;
-}
-
-nav ul {
-  display: flex;
-  gap: 35px;
-  list-style: none;
-}
-
-nav ul li {
-  font-size: 14px;
-  opacity: 0.7;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  animation: fadeUp 0.6s ease backwards;
-}
-
-nav ul li:nth-child(1) { animation-delay: 0.1s; }
-nav ul li:nth-child(2) { animation-delay: 0.2s; }
-nav ul li:nth-child(3) { animation-delay: 0.3s; }
-
-nav ul li::after {
-  content: '';
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #ff6f91, #ff9aac);
-  transition: width 0.3s ease;
-}
-
-nav ul li:hover::after {
-  width: 100%;
-}
-
-nav ul li:hover {
-  opacity: 1;
-  color: #ff9aac;
-}
-
-.active { 
-  color: #ff9aac;
-  opacity: 1;
-}
-
-/* ==================== HERO SECTION ==================== */
 .hero {
   height: 350px;
   background: url('https://images.unsplash.com/photo-1551024601-bec78aea704b') center/cover;
@@ -243,7 +95,7 @@ nav ul li:hover {
   background-clip: text;
 }
 
-/* ==================== FILTERS ==================== */
+
 .filters {
   display: flex;
   gap: 15px;
@@ -305,7 +157,6 @@ nav ul li:hover {
   transform: scale(0.98);
 }
 
-/* ==================== GRID LAYOUT ==================== */
 .grid {
   padding: 0 60px 80px;
   display: grid;
@@ -315,7 +166,6 @@ nav ul li:hover {
   z-index: 2;
 }
 
-/* ==================== CARD STYLES ==================== */
 .card {
   background: linear-gradient(135deg, #111, #1a1a1a);
   border-radius: 16px;
@@ -325,6 +175,7 @@ nav ul li:hover {
   animation: fadeUp 0.8s ease forwards;
   border: 1px solid rgba(255, 111, 145, 0.15);
   cursor: pointer;
+  
 }
 
 .card:nth-child(1) { animation-delay: 0.4s; }
@@ -349,11 +200,28 @@ nav ul li:hover {
 .card::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top, 
+    rgba(0, 0, 0, 0.85) 0%, 
+    rgba(0, 0, 0, 0.4) 40%, 
+    transparent 80%
+  );
   opacity: 0.8;
-  transition: opacity 0.6s ease, background 0.6s ease;
+  transition: opacity 0.4s ease;
   z-index: 2;
+  pointer-events: none;  
+}
+
+.card:hover::before {
+  opacity: 0.5;
+  background: linear-gradient(to top, 
+    rgba(0, 0, 0, 0.95) 0%, 
+    rgba(255, 111, 145, 0.2) 40%, 
+    transparent 100%
+  );
 }
 
 .card::after {
@@ -408,7 +276,6 @@ nav ul li:hover {
   animation: priceFlash 2s ease infinite;
 }
 
-/* CARD HOVER EFFECTS */
 .card:hover {
   transform: translateY(-15px) scale(1.02);
   border-color: rgba(255, 111, 145, 0.6);
@@ -443,147 +310,9 @@ nav ul li:hover {
   text-shadow: 0 0 20px rgba(255, 111, 145, 0.6);
 }
 
-/* ==================== FOOTER ==================== */
-footer {
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(20, 20, 20, 0.9));
-  padding: 60px 60px 30px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  color: #aaa;
-  font-size: 13px;
-  border-top: 1px solid rgba(255, 111, 145, 0.1);
-  position: relative;
-  z-index: 2;
-  animation: fadeInDown 0.8s ease 0.5s both;
-}
-
-footer > * {
-  animation: fadeUp 0.8s ease backwards;
-}
-
-footer > *:nth-child(1) { animation-delay: 0.5s; }
-footer > *:nth-child(2) { animation-delay: 0.55s; }
-footer > *:nth-child(3) { animation-delay: 0.6s; }
-
-/* ==================== RESPONSIVE DESIGN ==================== */
-@media (max-width: 1200px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 0 40px 60px;
-  }
-
-  nav, .filters, footer {
-    padding-left: 40px;
-    padding-right: 40px;
-  }
-
-  .hero {
-    padding: 40px;
-  }
-}
-
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    padding: 0 24px 60px;
-  }
-
-  nav {
-    padding: 16px 24px;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .filters {
-    padding: 24px;
-    gap: 10px;
-  }
-
-  .filters button {
-    padding: 10px 18px;
-    font-size: 11px;
-  }
-
-  .hero {
-    height: 250px;
-    padding: 32px 24px;
-  }
-
-  .hero h1 {
-    font-size: 36px;
-  }
-
-  footer {
-    padding: 40px 24px 20px;
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  footer > * {
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  nav ul {
-    gap: 20px;
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: 28px;
-  }
-
-  .filters button {
-    padding: 8px 16px;
-    font-size: 10px;
-  }
-
-  .card-content {
-    padding: 18px;
-  }
-
-  .card-content h3 {
-    font-size: 16px;
-  }
-
-  .card img {
-    height: 200px;
-  }
-}
-
-/* ==================== CTA SECTION - BUILD YOUR OWN ==================== */
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(50px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse-slow {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-@keyframes borderFlash {
-  0%, 100% { border-color: rgba(255, 111, 145, 0.3); }
-  50% { border-color: rgba(255, 111, 145, 0.8); }
-}
-
-@keyframes iconFloat {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(5deg); }
 }
 
 .cta-section {
@@ -604,7 +333,6 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
     rgba(0, 0, 0, 0.1) 100%);
   border-radius: 20px;
   border: 2px solid rgba(255, 111, 145, 0.2);
-  animation: borderFlash 3s ease infinite;
   z-index: -1;
 }
 
@@ -812,9 +540,22 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
   gap: 8px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 1200px) {
-  .benefits-grid {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 40px 60px;
+  }
+
+  .filters {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .hero {
+    padding: 40px;
+  }
+   .benefits-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -826,8 +567,32 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
     font-size: 40px;
   }
 }
-
 @media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 0 24px 60px;
+  }
+
+  .filters {
+    padding: 24px;
+    gap: 10px;
+  }
+
+  .filters button {
+    padding: 10px 18px;
+    font-size: 11px;
+  }
+
+  .hero {
+    height: 250px;
+    padding: 32px 24px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
   .benefits-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -863,6 +628,30 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
 }
 
 @media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .filters button {
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+
+  .card-content {
+    padding: 18px;
+  }
+
+  .card-content h3 {
+    font-size: 16px;
+  }
+
+  .card img {
+    height: 200px;
+  }
+
   .cta-title {
     font-size: 26px;
   }
@@ -875,30 +664,52 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
     padding: 20px 16px;
   }
 }
-
 </style>
 </head>
 <body>
 <nav class="navbar">
-    <a href="index.html" class="nav-logo">Cakerie</a>
-    <ul class="nav-links">
-      <li><a href="index.html" >Home</a></li>
-      <li><a href="explore.html" class="active">Explore Cakes</a></li>
-      <li><a href="build.html">Build Your Cake</a></li>
-    </ul>
+  <a href="index.html" class="nav-logo">Cakerie</a>
+  
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html" class="active">Explore Cakes</a></li>
+    <li><a href="build.html">Build Your Cake</a></li>
+  </ul>
+  
+  <div class="nav-right">
     <div class="nav-icons">
       <a href="#" class="nav-icon" title="Search">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
       </a>
       <a href="#" class="nav-icon" title="Cart">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
       </a>
       <a href="#" class="nav-icon" title="Settings">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
       </a>
     </div>
-  </nav>
-
+    
+    <!-- Hamburger at the END (right side) -->
+    <div class="hamburger">
+      <input type="checkbox" id="menu-toggle" class="hamburger-checkbox">
+      <label for="menu-toggle" class="hamburger-label">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+    </div>
+  </div>
+</nav>
 
 <section class="hero">
   <h1>Explore Cakes</h1>
@@ -946,7 +757,7 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
   <div class="card-content">
     <small>Wedding</small>
     <h3>Golden Tier Royale</h3>
-    <div class="price">₹1,999</div>
+    <div class="price">₹999</div>
   </div>
 </div>
 
@@ -1000,7 +811,7 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
   <div class="card-content">
     <small>Birthday</small>
     <h3>Photo Memory Cake</h3>
-    <div class="price">₹2,199</div>
+    <div class="price">₹1,199</div>
   </div>
 </div>
 
@@ -1158,7 +969,7 @@ footer > *:nth-child(3) { animation-delay: 0.6s; }
       </div>
     </div>
     <div class="footer-bottom">
-      ©️ 2025 CAKERIE. All rights reserved. Crafted with <span class="heart">❤</span>
+      © 2025 CAKERIE. All rights reserved. Crafted with <span class="heart">❤</span>
     </div>
   </footer>
 
