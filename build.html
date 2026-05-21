@@ -1,55 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Build Your Cake – Cakerie</title>
-  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="style.css" />
   <style>
-  
     @keyframes slideInFormUp {
-      from { opacity: 0; transform: translateY(60px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     @keyframes formFieldGlow {
-      0%, 100% { box-shadow: 0 0 0 rgba(200,116,90,0.2); }
-      50% { box-shadow: 0 0 15px rgba(200,116,90,0.4); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 rgba(200, 116, 90, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 15px rgba(200, 116, 90, 0.4);
+      }
     }
 
     @keyframes checkboxPulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     @keyframes priceFlip {
-      from { opacity: 0; transform: rotateY(90deg); }
-      to { opacity: 1; transform: rotateY(0deg); }
+      from {
+        opacity: 0;
+        transform: rotateY(90deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: rotateY(0deg);
+      }
     }
 
     @keyframes buttonHoverGlow {
-      0%, 100% { box-shadow: 0 0 20px rgba(200,116,90,0.3); }
-      50% { box-shadow: 0 0 35px rgba(200,116,90,0.6); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(200, 116, 90, 0.3);
+      }
+
+      50% {
+        box-shadow: 0 0 35px rgba(200, 116, 90, 0.6);
+      }
     }
 
     @keyframes labelFloat {
-      from { opacity: 0; transform: translateX(-20px); }
-      to { opacity: 1; transform: translateX(0); }
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
 
     @keyframes expandBorder {
-      from { width: 0; }
-      to { width: 100%; }
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100%;
+      }
     }
+
     .build-page {
       margin-top: 72px;
       background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1515 100%);
       min-height: 100vh;
       padding: 80px 40px;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
+
     .build-page::before {
       content: '';
       position: fixed;
@@ -57,27 +107,31 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: 
-        radial-gradient(circle at 20% 30%, rgba(200,116,90,0.08) 0%, transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(212,169,106,0.06) 0%, transparent 40%);
+      background:
+        radial-gradient(circle at 20% 30%, rgba(200, 116, 90, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(212, 169, 106, 0.06) 0%, transparent 40%);
       pointer-events: none;
       z-index: 1;
     }
+
     .build-container {
       max-width: 1200px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
+
     .build-header {
       text-align: center;
       margin-bottom: 60px;
       animation: fadeInDown 0.8s ease 0.2s both;
     }
+
     .build-header .section-label {
       color: var(--accent-gold);
       animation: fadeInUp 0.6s ease backwards;
     }
+
     .build-title {
       font-family: var(--font-serif);
       font-size: clamp(36px, 5vw, 56px);
@@ -86,6 +140,7 @@
       margin: 16px 0 12px;
       animation: fadeInUp 0.8s ease 0.2s both;
     }
+
     .build-subtitle {
       font-size: 16px;
       color: var(--text-muted);
@@ -93,17 +148,21 @@
       margin: 0 auto;
       animation: fadeInUp 0.8s ease 0.3s both;
     }
+
     .build-content {
       display: grid;
+
       grid-template-columns: 1fr 350px;
       gap: 40px;
       animation: fadeInUp 0.8s ease 0.4s both;
     }
+
     @media (max-width: 1024px) {
       .build-content {
         grid-template-columns: 1fr;
       }
     }
+
     .form-wrapper {
       background: var(--bg-card2);
       border: 1px solid var(--border);
@@ -112,6 +171,7 @@
       position: relative;
       overflow: hidden;
     }
+
     .form-wrapper::before {
       content: '';
       position: absolute;
@@ -123,15 +183,32 @@
       animation: shimmer 3s linear infinite;
       background-size: 200% auto;
     }
+
     .form-section {
       margin-bottom: 40px;
       animation: slideInFormUp 0.8s ease backwards;
     }
-    .form-section:nth-child(1) { animation-delay: 0.5s; }
-    .form-section:nth-child(2) { animation-delay: 0.6s; }
-    .form-section:nth-child(3) { animation-delay: 0.7s; }
-    .form-section:nth-child(4) { animation-delay: 0.8s; }
-    .form-section:nth-child(5) { animation-delay: 0.9s; }
+
+    .form-section:nth-child(1) {
+      animation-delay: 0.5s;
+    }
+
+    .form-section:nth-child(2) {
+      animation-delay: 0.6s;
+    }
+
+    .form-section:nth-child(3) {
+      animation-delay: 0.7s;
+    }
+
+    .form-section:nth-child(4) {
+      animation-delay: 0.8s;
+    }
+
+    .form-section:nth-child(5) {
+      animation-delay: 0.9s;
+    }
+
     .section-title {
       font-family: var(--font-display);
       font-size: 18px;
@@ -144,6 +221,7 @@
       letter-spacing: 1px;
       animation: labelFloat 0.6s ease backwards;
     }
+
     .section-title::before {
       content: '';
       flex: 0 0 3px;
@@ -152,13 +230,24 @@
       border-radius: 2px;
       animation: expandBorder 0.6s ease-out 0.1s forwards;
     }
+
     .form-group {
       margin-bottom: 24px;
       animation: fadeInUp 0.5s ease backwards;
     }
-    .form-group:nth-child(1) { animation-delay: 0s; }
-    .form-group:nth-child(2) { animation-delay: 0.1s; }
-    .form-group:nth-child(3) { animation-delay: 0.2s; }
+
+    .form-group:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .form-group:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .form-group:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
     label {
       display: block;
       font-size: 13px;
@@ -169,6 +258,7 @@
       margin-bottom: 10px;
       transition: color 0.3s ease;
     }
+
     input[type="text"],
     input[type="email"],
     input[type="tel"],
@@ -185,9 +275,10 @@
       color: var(--text-primary);
       font-family: var(--font-body);
       font-size: 14px;
-      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
     }
+
     input[type="text"]:focus,
     input[type="email"]:focus,
     input[type="tel"]:focus,
@@ -201,9 +292,11 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(200, 116, 90, 0.15);
     }
+
     input::placeholder {
       color: var(--text-muted);
     }
+
     select {
       cursor: pointer;
       appearance: none;
@@ -213,32 +306,38 @@
       background-size: 20px;
       padding-right: 38px;
     }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
+
     @media (max-width: 768px) {
       .form-row {
         grid-template-columns: 1fr;
       }
     }
+
     .options-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 15px;
     }
+
     @media (max-width: 768px) {
       .options-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .radio-group,
     .checkbox-group {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
+
     .radio-option,
     .checkbox-option {
       display: flex;
@@ -248,10 +347,23 @@
       position: relative;
       animation: slideInFormUp 0.5s ease backwards;
     }
-    .radio-option:nth-child(1) { animation-delay: 0s; }
-    .radio-option:nth-child(2) { animation-delay: 0.1s; }
-    .radio-option:nth-child(3) { animation-delay: 0.2s; }
-    .radio-option:nth-child(4) { animation-delay: 0.3s; }
+
+    .radio-option:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .radio-option:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .radio-option:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .radio-option:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
     .radio-option input[type="radio"],
     .checkbox-option input[type="checkbox"] {
       appearance: none;
@@ -265,16 +377,18 @@
       position: relative;
       flex-shrink: 0;
     }
+
     .checkbox-option input[type="checkbox"] {
       border-radius: 4px;
     }
+
     .radio-option input[type="radio"]:checked,
     .checkbox-option input[type="checkbox"]:checked {
       background: var(--accent);
       box-shadow: 0 0 12px rgba(200, 116, 90, 0.6);
       animation: checkboxPulse 0.3s ease;
     }
-    
+
     .radio-option label,
     .checkbox-option label {
       font-size: 13px;
@@ -284,22 +398,24 @@
       margin: 0;
       transition: color 0.3s ease;
     }
+
     .radio-option:hover label,
     .checkbox-option:hover label {
       color: var(--accent);
     }
+
     .file-upload-wrapper {
       position: relative;
       margin-bottom: 24px;
     }
-   
+
     .file-upload-label {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       padding: 28px;
-      background: linear-gradient(135deg, rgba(200,116,90,0.08) 0%, rgba(212,169,106,0.04) 100%);
+      background: linear-gradient(135deg, rgba(200, 116, 90, 0.08) 0%, rgba(212, 169, 106, 0.04) 100%);
       border: 2px dashed var(--border);
       border-radius: 8px;
       cursor: pointer;
@@ -311,12 +427,13 @@
       letter-spacing: 1px;
       animation: slideInFormUp 0.6s ease backwards;
     }
+
     .file-upload-label:hover {
       border-color: var(--accent);
-      background: linear-gradient(135deg, rgba(200,116,90,0.15) 0%, rgba(212,169,106,0.08) 100%);
+      background: linear-gradient(135deg, rgba(200, 116, 90, 0.15) 0%, rgba(212, 169, 106, 0.08) 100%);
       color: var(--accent);
     }
-   
+
     .file-icon {
       font-size: 24px;
       transition: transform 0.3s ease;
@@ -328,14 +445,18 @@
       min-height: 100px;
       font-family: var(--font-body);
     }
+
     textarea:focus {
       animation: formFieldGlow 2s ease infinite;
     }
+
     .price-sidebar {
       animation: fadeInRight 0.8s ease 0.5s both;
+
     }
+
     .price-card {
-      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(26,26,26,0.8) 100%);
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(26, 26, 26, 0.8) 100%);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 30px;
@@ -343,6 +464,7 @@
       top: 100px;
       animation: slideInFormUp 0.8s ease 0.5s both;
     }
+
     .price-card::before {
       content: '';
       position: absolute;
@@ -355,6 +477,7 @@
       animation: shimmer 3s linear infinite;
       background-size: 200% auto;
     }
+
     .price-title {
       font-family: var(--font-display);
       font-size: 16px;
@@ -363,6 +486,7 @@
       margin-bottom: 20px;
       letter-spacing: 1px;
     }
+
     .price-items {
       display: flex;
       flex-direction: column;
@@ -371,6 +495,7 @@
       padding-bottom: 20px;
       border-bottom: 1px solid var(--border-subtle);
     }
+
     .price-item {
       display: flex;
       justify-content: space-between;
@@ -379,15 +504,32 @@
       color: var(--text-muted);
       animation: fadeInUp 0.5s ease backwards;
     }
-    .price-item:nth-child(1) { animation-delay: 0s; }
-    .price-item:nth-child(2) { animation-delay: 0.1s; }
-    .price-item:nth-child(3) { animation-delay: 0.2s; }
-    .price-item:nth-child(4) { animation-delay: 0.3s; }
-    .price-item:nth-child(5) { animation-delay: 0.4s; }
+
+    .price-item:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .price-item:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .price-item:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .price-item:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .price-item:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+
     .price-amount {
       color: var(--accent-gold);
       font-weight: 600;
     }
+
     .price-total {
       display: flex;
       justify-content: space-between;
@@ -396,6 +538,7 @@
       padding: 16px 0;
       margin-bottom: 24px;
     }
+
     .price-label {
       font-size: 13px;
       font-weight: 600;
@@ -403,27 +546,27 @@
       letter-spacing: 1px;
       color: var(--text-light);
     }
+
     .price-value {
       font-family: var(--font-serif);
       font-size: 32px;
       font-weight: 700;
       color: var(--accent);
-      animation: priceFlip 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+      animation: priceFlip 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
-    .price-tag {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      color: white;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      animation: badgePop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.3s both;
+
+    .price-card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(26, 26, 26, 0.8) 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      position: sticky;
+      top: 100px;
+      animation: slideInFormUp 0.8s ease 0.5s both;
     }
+
     .summary-section {
-      background: linear-gradient(135deg, rgba(200,116,90,0.08) 0%, rgba(212,169,106,0.04) 100%);
+      background: linear-gradient(135deg, rgba(200, 116, 90, 0.08) 0%, rgba(212, 169, 106, 0.04) 100%);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 16px;
@@ -433,6 +576,7 @@
       line-height: 1.6;
       animation: fadeInUp 0.6s ease 0.2s both;
     }
+
     .submit-btn {
       width: 100%;
       padding: 16px 28px;
@@ -446,11 +590,12 @@
       border: none;
       border-radius: 6px;
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       overflow: hidden;
       animation: fadeInUp 0.8s ease 0.6s both;
     }
+
     .submit-btn::before {
       content: '';
       position: absolute;
@@ -459,94 +604,133 @@
       opacity: 0;
       transition: opacity 0.3s ease;
     }
+
     .submit-btn:hover {
       transform: translateY(-3px);
       box-shadow: 0 15px 40px rgba(200, 116, 90, 0.5);
       animation: buttonHoverGlow 1.5s ease infinite;
     }
+
     .submit-btn:hover::before {
       opacity: 1;
     }
+
     .submit-btn span {
       position: relative;
       z-index: 1;
     }
+
     @media (max-width: 768px) {
       .build-page {
         padding: 60px 24px;
       }
+
       .form-wrapper {
         padding: 32px 24px;
       }
+
       .build-header {
         margin-bottom: 40px;
       }
+
       .build-title {
         font-size: 32px;
       }
+
       .price-card {
         top: auto;
         position: relative;
       }
+
       .options-grid {
         grid-template-columns: 1fr;
       }
     }
+
     .form-group {
       opacity: 0;
       animation: slideInFormUp 0.6s ease forwards;
     }
-    .form-group:nth-child(1) { animation-delay: 0.5s; }
-    .form-group:nth-child(2) { animation-delay: 0.55s; }
-    .form-group:nth-child(3) { animation-delay: 0.6s; }
-    .form-group:nth-child(4) { animation-delay: 0.65s; }
-    .form-group:nth-child(5) { animation-delay: 0.7s; }
+
+    .form-group:nth-child(1) {
+      animation-delay: 0.5s;
+    }
+
+    .form-group:nth-child(2) {
+      animation-delay: 0.55s;
+    }
+
+    .form-group:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .form-group:nth-child(4) {
+      animation-delay: 0.65s;
+    }
+
+    .form-group:nth-child(5) {
+      animation-delay: 0.7s;
+    }
+
     @media (max-width: 1024px) {
       .build-page {
         padding: 60px 32px;
       }
+
       .build-header {
         margin-bottom: 40px;
       }
+
       .form-wrapper {
         padding: 40px;
       }
+
       .price-card {
         top: 120px;
       }
     }
+
     @media (max-width: 767px) {
       .build-page {
         margin-top: 64px;
         padding: 40px 20px;
       }
+
       .build-title {
         font-size: clamp(28px, 4vw, 44px);
       }
+
       .build-subtitle {
         font-size: 14px;
       }
+
       .build-header {
         margin-bottom: 32px;
       }
+
       .build-content {
         gap: 24px;
       }
+
       .form-wrapper {
         padding: 32px 20px;
         border-radius: 8px;
       }
+
       .section-title {
         font-size: 16px;
         gap: 8px;
       }
+
       .form-group {
         margin-bottom: 18px;
       }
+
       label {
         font-size: 12px;
         margin-bottom: 8px;
       }
+
       input[type="text"],
       input[type="email"],
       input[type="tel"],
@@ -559,59 +743,75 @@
         font-size: 13px;
         border-radius: 5px;
       }
+
       .form-row {
         gap: 16px;
       }
+
       .options-grid {
         gap: 12px;
       }
+
       .price-card {
         position: relative;
         top: auto;
         margin-top: 24px;
         padding: 24px 20px;
       }
+
       .price-title {
         font-size: 14px;
         margin-bottom: 16px;
       }
+
       .price-value {
         font-size: 28px;
       }
+
       .file-upload-label {
         padding: 20px;
         font-size: 12px;
       }
+
       .file-icon {
         font-size: 20px;
       }
     }
+
     @media (max-width: 639px) {
       .build-page {
         margin-top: 64px;
         padding: 32px 12px;
       }
+
       .build-title {
         font-size: clamp(20px, 3.5vw, 36px);
       }
+
       .build-subtitle {
         font-size: 13px;
       }
+
       .build-header {
         margin-bottom: 24px;
       }
+
       .form-wrapper {
         padding: 24px 16px;
       }
+
       .section-title {
         font-size: 15px;
       }
+
       .form-group {
         margin-bottom: 16px;
       }
+
       label {
         font-size: 11px;
       }
+
       input[type="text"],
       input[type="email"],
       input[type="tel"],
@@ -623,66 +823,84 @@
         padding: 10px 12px;
         font-size: 12px;
       }
+
       .form-row {
         gap: 12px;
       }
+
       .options-grid {
         gap: 10px;
       }
+
       .radio-option,
       .checkbox-option {
         gap: 10px;
       }
+
       .radio-option input[type="radio"],
       .checkbox-option input[type="checkbox"] {
         width: 18px;
         height: 18px;
       }
+
       .price-card {
         padding: 20px 16px;
       }
+
       .price-title {
         font-size: 13px;
       }
+
       .price-value {
         font-size: 24px;
       }
+
       .file-upload-label {
         padding: 16px 12px;
         font-size: 11px;
       }
+
       textarea {
         min-height: 80px;
       }
     }
+
     @media (max-width: 479px) {
       .build-page {
         margin-top: 56px;
         padding: 24px 8px;
       }
+
       .build-title {
         font-size: clamp(18px, 3vw, 32px);
       }
+
       .build-subtitle {
         font-size: 12px;
       }
+
       .build-header {
         margin-bottom: 20px;
       }
+
       .form-wrapper {
         padding: 20px 12px;
         border-radius: 6px;
       }
+
       .section-title {
         font-size: 13px;
         gap: 6px;
       }
+
       .form-group {
         margin-bottom: 14px;
       }
+
       label {
         font-size: 10px;
       }
+
       input[type="text"],
       input[type="email"],
       input[type="tel"],
@@ -694,48 +912,61 @@
         padding: 9px 11px;
         font-size: 11px;
       }
+
       .form-row {
         gap: 10px;
       }
+
       .options-grid {
         gap: 8px;
       }
+
       .radio-option,
       .checkbox-option {
         gap: 8px;
       }
+
       .radio-option input[type="radio"],
       .checkbox-option input[type="checkbox"] {
         width: 16px;
         height: 16px;
       }
+
       .radio-option label,
       .checkbox-option label {
         font-size: 12px;
       }
+
       .price-card {
         padding: 16px 12px;
       }
+
       .price-title {
         font-size: 12px;
         margin-bottom: 12px;
       }
+
       .price-item {
         font-size: 12px;
       }
+
       .price-value {
         font-size: 22px;
       }
+
       .price-label {
         font-size: 12px;
       }
+
       .file-upload-label {
         padding: 14px 10px;
         font-size: 10px;
       }
+
       .file-icon {
         font-size: 18px;
       }
+
       textarea {
         min-height: 70px;
       }
@@ -745,45 +976,53 @@
 
 <body>
   <nav class="navbar">
-  <a href="index.html" class="nav-logo">Cakerie</a>
-  
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="explore.html">Explore Cakes</a></li>
-    <li><a href="build.html" class="active">Build Your Cake</a></li>
-  </ul>
-  
-  <div class="nav-right">
-    <div class="nav-icons">
-      <a href="#" class="nav-icon" title="Search">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.35-4.35"/>
+    <a href="index.html" class="nav-logo">Cakerie</a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="explore.html">Explore Cakes</a></li>
+      <li><a href="build.html" class="active">Build Your Cake</a></li>
+      <li><a href="order.html">Orders</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-icons">
+
+        <a href="cart.html" class="nav-icon" title="Cart">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+
+
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="cart-count" aria-hidden="true">0</span>
+        </a>
+        <a href="#" class="nav-icon nav-coin" title="Loyalty Points">
+  <svg class="coin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="8" fill="url(#g)" stroke="none"></circle>
+    <defs>
+      <linearGradient id="g" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffd27a"/>
+        <stop offset="1" stop-color="#ffb86b"/>
+      </linearGradient>
+    </defs>
+    <text x="12" y="15" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#111" font-weight="700">¢</text>
+  </svg>
+  <span class="coin-badge" id="coinBadge">0</span>
+  <div class="coin-tooltip" id="coinTooltip">Earn: 10 points per ₹1000. 1 point = ₹1. Redeem instantly at checkout.</div>
+</a>
+      </div>
+
+
+      <div class="hamburger">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#e8957a"
+          class="size-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
         </svg>
-      </a>
-      <a href="#" class="nav-icon" title="Cart">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <path d="M16 10a4 4 0 0 1-8 0"/>
-        </svg>
-      </a>
-      <a href="#" class="nav-icon" title="Settings">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </a>
+      </div>
     </div>
-    
-   
-    <div class="hamburger">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#e8957a" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-</svg>
-  </div>
-  </div>
-</nav>
+  </nav>
 
 
   <div class="build-page">
@@ -791,11 +1030,13 @@
       <div class="build-header">
         <span class="section-label">Create Your Masterpiece</span>
         <h1 class="build-title">Design Your Cake</h1>
-        <p class="build-subtitle">Customize every element to match your vision. Our expert bakers will bring your creation to life.</p>
+        <p class="build-subtitle">Customize every element to match your vision. Our expert bakers will bring your
+          creation to life.</p>
       </div>
 
       <div class="build-content">
         <form class="form-wrapper">
+
           <div class="form-section">
             <h3 class="section-title">Cake Base & Size</h3>
 
@@ -969,11 +1210,11 @@
                     <label for="ApricotGlaze">Apricot Glaze</label>
                   </div>
                   <div class="checkbox-option">
-                    <input type="checkbox" id="cSugar Pearls" name="filling" value="Sugar Pearls">
-                    <label for="chocolate-fill">Sugar Pearls</label>
+                    <input type="checkbox" id="sugar-pearls" name="filling" value="Sugar Pearls">
+                    <label for="sugar-pearls">Sugar Pearls</label>  
                   </div>
                 </div>
-                
+
               </div>
             </div>
 
@@ -1016,21 +1257,18 @@
 
           <div class="form-section">
             <h3 class="section-title">Personalization & Design</h3>
-            
+
             <div class="form-group">
               <label for="topper-text">Custom Cake Topper Text</label>
               <input type="text" id="topper-text" name="topper_text" placeholder="e.g., Happy Birthday Sarah!">
             </div>
 
             <div class="form-group">
-              <label for="color">Frosting Color Preference</label>
-              <input type="text" id="color" name="color" placeholder="e.g., Blush Pink, Navy Blue, Gold">
-            </div>
-
-            <div class="form-group">
-              <label for="design-file">Upload Reference Design<span style="color: var(--text-muted);"> (Optional)</span></label>
+              <label for="design-file">Upload Reference Design<span style="color: var(--text-muted);">
+                  (Optional)</span></label>
               <div class="file-upload-wrapper">
-                <input type="file" id="design-file" name="design_file" class="file-upload-input" hidden="hidden" accept="image/*">
+                <input type="file" id="design-file" name="design_file" class="file-upload-input" hidden="hidden"
+                  accept="image/*">
                 <label for="design-file" class="file-upload-label">
                   <span class="file-icon">📁</span>
                   <span class="file-upload-text">Click to upload your design reference image</span>
@@ -1040,13 +1278,14 @@
 
             <div class="form-group">
               <label for="special-notes">Special Instructions & Dietary Notes</label>
-              <textarea id="special-notes" name="special_notes" placeholder="Any allergies? Special requests? Dietary requirements? Tell us everything..."></textarea>
+              <textarea id="special-notes" name="special_notes"
+                placeholder="Any allergies? Special requests? Dietary requirements? Tell us everything..."></textarea>
             </div>
           </div>
 
           <div class="form-section">
             <h3 class="section-title">Delivery & Contact</h3>
-            
+
             <div class="form-row">
               <div class="form-group">
                 <label for="full-name">Full Name</label>
@@ -1103,10 +1342,11 @@
           </div>
         </form>
 
+
         <div class="price-sidebar">
           <div class="price-card">
             <div class="price-title">Order Summary</div>
-            
+
             <div class="price-items">
               <div class="price-item">
                 <span>Base Cake</span>
@@ -1117,16 +1357,8 @@
                 <span class="price-amount">₹500</span>
               </div>
               <div class="price-item">
-                <span>Customization</span>
-                <span class="price-amount">₹300</span>
-              </div>
-              <div class="price-item">
                 <span>Delivery</span>
                 <span class="price-amount">₹100</span>
-              </div>
-              <div class="price-item">
-                <span>Design Reference</span>
-                <span class="price-amount">₹250</span>
               </div>
             </div>
 
@@ -1135,9 +1367,22 @@
               <span class="price-value">₹1,650</span>
             </div>
 
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+              <div id="loyaltyInfo" style="font-size:13px;color:#cfcfcf">Points: <span id="buildPoints">0</span></div>
+              <input type="checkbox" id="applyLoyaltyBuild" style="display:none">
+              <button id="applyLoyaltyBuildBtn"
+                style="margin-left:auto;padding:8px 12px;border-radius:8px;border:none;background:linear-gradient(135deg,#ffd27a,#ffb86b);color:#111;font-weight:700;cursor:pointer">Apply
+                points</button>
+              <div id="buildLoyaltyPreview" style="margin-left:8px;color:#bfe6c8;font-size:13px;white-space:nowrap">You
+                save: ₹0</div>
+            </div>
+
+            <button id="placeOrderSidebar" type="button" class="submit-btn" style="margin-top:16px">Place Order</button>
+
             <div class="summary-section">
               <strong style="color: var(--accent); display: block; margin-bottom: 8px;">Note:</strong>
-              Final price will be confirmed after our design review team approves your reference design and customization details. We'll contact you within 24 hours with the final quote.
+              Final price will be confirmed after our design review team approves your reference design and
+              customization details. We'll contact you within 24 hours with the final quote.
             </div>
           </div>
         </div>
@@ -1171,7 +1416,7 @@
           <a href="index.html">Home</a>
           <a href="explore.html">Explore Cakes</a>
           <a href="build.html">Build Your Cake</a>
-         
+          
         </div>
       </div>
       <div>
@@ -1200,11 +1445,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      © 2025 CAKERIE. All rights reserved. Crafted with <span class="heart">❤</span>
+      ©️ 2025 CAKERIE. All rights reserved. Crafted with <span class="heart">❤</span>
     </div>
   </footer>
 
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
+  <script src="cart.js"></script>
 </body>
+
 </html>

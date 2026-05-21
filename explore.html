@@ -153,6 +153,14 @@ body::before {
   animation: filterButtonPulse 2s ease infinite;
 }
 
+.filters button.active-filter {
+  background: linear-gradient(135deg, #ff6f91, #ff9aac);
+  color: #fff;
+  border-color: #ff6f91;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(255, 111, 145, 0.45);
+}
+
 .filters button:active {
   transform: scale(0.98);
 }
@@ -274,6 +282,35 @@ body::before {
   animation: textReveal 0.6s ease 0.2s backwards;
   transition: all 0.4s ease;
   animation: priceFlash 2s ease infinite;
+}
+
+.weight-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.weight-control .weight-btn {
+  border: 1px solid rgba(255, 111, 145, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weight-control .weight-value {
+  font-size: 13px;
+  color: #ddd;
+  min-width: 62px;
+  text-align: center;
 }
 
 .card:hover {
@@ -664,6 +701,9 @@ body::before {
     padding: 20px 16px;
   }
 }
+
+
+
 </style>
 </head>
 <body>
@@ -674,29 +714,34 @@ body::before {
     <li><a href="index.html" >Home</a></li>
     <li><a href="explore.html" class="active">Explore Cakes</a></li>
     <li><a href="build.html">Build Your Cake</a></li>
+    <li><a href="order.html" >Orders</a></li>
   </ul>
   
   <div class="nav-right">
     <div class="nav-icons">
-      <a href="#" class="nav-icon" title="Search">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.35-4.35"/>
-        </svg>
-      </a>
-      <a href="#" class="nav-icon" title="Cart">
+      
+      <a href="cart.html" class="nav-icon" title="Cart">
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
           <line x1="3" y1="6" x2="21" y2="6"/>
           <path d="M16 10a4 4 0 0 1-8 0"/>
         </svg>
+        <span class="cart-count" aria-hidden="true">0</span>
       </a>
-      <a href="#" class="nav-icon" title="Settings">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </a>
+      <a href="#" class="nav-icon nav-coin" title="Loyalty Points">
+  <svg class="coin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="8" fill="url(#g)" stroke="none"></circle>
+    <defs>
+      <linearGradient id="g" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffd27a"/>
+        <stop offset="1" stop-color="#ffb86b"/>
+      </linearGradient>
+    </defs>
+    <text x="12" y="15" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#111" font-weight="700">¢</text>
+  </svg>
+  <span class="coin-badge" id="coinBadge">0</span>
+  <div class="coin-tooltip" id="coinTooltip">Earn: 10 points per ₹1000. 1 point = ₹1. Redeem instantly at checkout.</div>
+</a>
     </div>
     
    
@@ -727,16 +772,16 @@ body::before {
   <div class="card-content">
     <small>Birthday</small>
     <h3>Strawberry Bliss</h3>
-    <div class="price">₹799</div>
+    <div class="price">₹399</div>
   </div>
 </div>
 
 <div class="card">
   <img src="https://images.unsplash.com/photo-1764813823899-bd29d1cf5238?q=80&w=1926&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
   <div class="card-content">
-    <small>Birthday</small>
+    <small>Theme</small>
     <h3>Rainbow Carnival</h3>
-    <div class="price">1,199</div>
+    <div class="price">₹499</div>
   </div>
 </div>
 
@@ -745,7 +790,7 @@ body::before {
   <div class="card-content">
     <small>Wedding</small>
     <h3>Ivory Elegance</h3>
-    <div class="price">₹1,999</div>
+    <div class="price">₹599</div>
   </div>
 </div>
 
@@ -754,7 +799,7 @@ body::before {
   <div class="card-content">
     <small>Wedding</small>
     <h3>Golden Tier Royale</h3>
-    <div class="price">₹999</div>
+    <div class="price">₹699</div>
   </div>
 </div>
 
@@ -763,23 +808,23 @@ body::before {
   <div class="card-content">
     <small>Theme</small>
     <h3>Midnight Galaxy</h3>
-    <div class="price">₹1,299</div>
+    <div class="price">₹299</div>
   </div>
 </div>
 
 <div class="card">
   <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75">
   <div class="card-content">
-    <small>Theme</small>
+    <small>Cupcakes</small>
     <h3>Enchanted Unicorn</h3>
-    <div class="price">₹1,899</div>
+    <div class="price">₹899</div>
   </div>
 </div>
 
 <div class="card">
   <img src="https://plus.unsplash.com/premium_photo-1680172800367-9d9437174856?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RmxvcmFsJTIwUGVhcmwlMjBXZWRkaW5nJTIwQ2FrZXxlbnwwfHwwfHx8MA%3D%3D">
   <div class="card-content">
-    <small>Cupcakes</small>
+    <small>Wedding</small>
     <h3>Rose & Pistachio Box</h3>
     <div class="price">₹849</div>
   </div>
@@ -788,9 +833,9 @@ body::before {
 <div class="card">
   <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e">
   <div class="card-content">
-    <small>Cupcakes</small>
+    <small>Birthday</small>
     <h3>Salted Caramel Dozen</h3>
-    <div class="price">₹1,499</div>
+    <div class="price">₹499</div>
   </div>
 </div>
 
@@ -799,7 +844,7 @@ body::before {
   <div class="card-content">
     <small>Wedding</small>
     <h3>Royal Red Velvet Tower</h3>
-    <div class="price">₹1,799</div>
+    <div class="price">₹799</div>
   </div>
 </div>
 
@@ -808,7 +853,7 @@ body::before {
   <div class="card-content">
     <small>Birthday</small>
     <h3>Photo Memory Cake</h3>
-    <div class="price">₹1,199</div>
+    <div class="price">₹199</div>
   </div>
 </div>
 
@@ -817,7 +862,7 @@ body::before {
   <div class="card-content">
     <small>Birthday</small>
     <h3>KitKat Celebration Cake</h3>
-    <div class="price">₹1,999</div>
+    <div class="price">₹999</div>
   </div>
 </div>
 
@@ -833,8 +878,8 @@ body::before {
 <div class="card">
   <img src="https://images.unsplash.com/photo-1697157202877-622683269d7c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8QmFyYmllJTIwRmFudGFzeSUyMGNha2V8ZW58MHx8MHx8fDA%3D">
   <div class="card-content">
-    <small>Theme</small>
-    <h3>Midnight Galaxy</h3>
+    <small>Birthday</small>
+    <h3>Barbie Galaxy</h3>
     <div class="price">₹1,299</div>
   </div>
 </div>
@@ -844,14 +889,14 @@ body::before {
   <div class="card-content">
     <small>Theme</small>
     <h3>Royal Celebration Delight</h3>
-    <div class="price">₹1,899</div>
+    <div class="price">₹1,099</div>
   </div>
 </div>
 
 <div class="card">
   <img src="https://plus.unsplash.com/premium_photo-1664205765630-a355aa85043c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TWFnaWMlMjBVbmljb3JuJTIwRGVsaWdodCUyMGNha2V8ZW58MHx8MHx8fDA%3D">
   <div class="card-content">
-    <small>Signature Cake</small>
+    <small>Theme</small>
     <h3>Magic Unicorn Delight</h3>
     <div class="price">₹849</div>
   </div>
@@ -862,7 +907,43 @@ body::before {
   <div class="card-content">
     <small>Theme</small>
     <h3>Rose Pistachio Delight</h3>
-    <div class="price">₹1,499</div>
+    <div class="price">₹499</div>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Y3VwY2FrZXxlbnwwfHwwfHx8MA%3D%3D">
+  <div class="card-content">
+    <small>Cupcakes</small>
+    <h3>Velvet Bliss</h3>
+    <div class="price">₹299</div>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://plus.unsplash.com/premium_photo-1663840297060-6667e0646721?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y3VwY2FrZXxlbnwwfHwwfHx8MA%3D%3D">
+  <div class="card-content">
+    <small>Cupcakes</small>
+    <h3>Ivory Spark</h3>
+    <div class="price">₹399</div>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGN1cGNha2V8ZW58MHx8MHx8fDA%3D">
+  <div class="card-content">
+    <small>Cupcakes</small>
+    <h3>ChocoMint Luxe</h3>
+    <div class="price">₹449</div>
+  </div>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGN1cGNha2V8ZW58MHx8MHx8fDA%3D">
+  <div class="card-content">
+    <small>Cupcakes</small>
+    <h3>Sunshine Frost</h3>
+    <div class="price">₹499</div>
   </div>
 </div>
 
@@ -909,8 +990,7 @@ body::before {
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
-  <footer>
+<footer>
     <div class="footer-grid">
       <div>
         <a href="index.html" class="footer-logo">Cakerie</a>
@@ -967,7 +1047,124 @@ body::before {
     <div class="footer-bottom">
       © 2025 CAKERIE. All rights reserved. Crafted with <span class="heart">❤</span>
     </div>
-  </footer>
+</footer>
 <script src="script.js"></script>
+<script src="cart.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const filterButtons = document.querySelectorAll('.filters button');
+
+    function applyFilter(btn){
+      const cat = btn.textContent.trim().toLowerCase();
+      filterButtons.forEach(function(b){ b.classList.remove('active-filter'); });
+      btn.classList.add('active-filter');
+      document.querySelectorAll('.grid .card').forEach(function(card){
+        const tag = card.querySelector('.card-content small').textContent.trim().toLowerCase();
+        if(cat === 'all cakes') { card.style.display = ''; }
+        else if (tag === cat) {
+          card.style.display = '';
+        }
+        else { card.style.display = 'none'; }
+      });
+    }
+
+    filterButtons.forEach(function(b, i){
+      b.addEventListener('click', function(e){applyFilter(b); });
+      if(i===0) b.classList.add('active-filter');
+    });
+
+    function formatRupee(value) {
+      return '₹' + Number(value).toLocaleString('en-IN');
+    }
+
+    function parseCartPrice(priceText) {
+      return parseFloat(priceText.replace(/,/g, '').replace(/[^0-9.]/g, ''));
+    }
+
+    function clampWeight(value) {
+      const weight = Math.round(value * 2) / 2;
+      return Math.max(1, Math.min(5, weight));
+    }
+
+    function setCardWeight(card, weight) {
+      const basePrice = parseFloat(card.dataset.basePrice);
+      weight = clampWeight(weight);
+      card.dataset.weight = weight.toFixed(1);
+      card.querySelector('.card-content .price').textContent = formatRupee(basePrice * weight);
+      card.querySelector('.weight-value').textContent = weight.toFixed(1) + ' lb';
+    }
+
+    document.querySelectorAll('.card').forEach(function(card){
+      const titleEl = card.querySelector('.card-content h3');
+      const priceEl = card.querySelector('.card-content .price');
+      const imgEl = card.querySelector('img');
+      const category = card.querySelector('.card-content small').textContent.trim().toLowerCase();
+      const title = titleEl.textContent.trim();
+      const priceText = priceEl.textContent.trim();
+      const basePrice = parseCartPrice(priceText);
+      card.dataset.basePrice = basePrice;
+      card.dataset.weight = '1.0';
+      if(priceEl) priceEl.textContent = formatRupee(basePrice);
+
+      if (category !== 'cupcakes') {
+        const weightControl = document.createElement('div');
+        weightControl.className = 'weight-control';
+        weightControl.innerHTML = '<button type="button" class="weight-btn dec">-</button>' +
+                                  '<span class="weight-value">1.0 lb</span>' +
+                                  '<button type="button" class="weight-btn inc">+</button>';
+        card.querySelector('.card-content').appendChild(weightControl);
+        weightControl.querySelector('.dec').addEventListener('click', function(e) {
+          e.stopPropagation();
+          const current = parseFloat(card.dataset.weight);
+          setCardWeight(card, current - 0.5);
+        });
+        weightControl.querySelector('.inc').addEventListener('click', function(e) {
+          e.stopPropagation();
+          const current = parseFloat(card.dataset.weight);
+          setCardWeight(card, current + 0.5);
+        });
+      }
+
+      const btn = document.createElement('button');
+      btn.className = 'add-cart';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Add to cart');
+      btn.textContent = 'Add to Cart';
+
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const cart = readCart();
+        const weight = parseFloat(card.dataset.weight);
+        const effectivePrice = basePrice * weight;
+        const id = (title + '|' + effectivePrice + '|' + weight).replace(/\s+/g, '_');
+        const existing = cart.find(function(it) { return it.id === id; });
+        
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: id,
+            title: title,
+            price: effectivePrice,
+            qty: 1,
+            img: imgEl.src,
+            weight: weight,
+            unitPrice: basePrice
+          });
+        }
+        
+        writeCart(cart);
+        updateCartCount();
+        showToast(title + ' added to cart');
+      });
+
+      card.appendChild(btn);
+    });
+
+    
+    updateCartCount();
+  });
+</script>
 </body>
 </html>
